@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 | My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .lang-switch {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        .lang-switch:hover {
+            background: #1d4ed8;
+        }
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+        .basic-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .info-item strong {
+            min-width: 80px;
+            color: var(--secondary);
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .skill-tag {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .edu-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .edu-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+        .edu-school {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .edu-date {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        .update-date {
+            text-align: right;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        /* 英文内容默认隐藏 */
+        .en {
+            display: none;
+        }
+        /* 英文模式样式 */
+        body.en-mode .zh {
+            display: none;
+        }
+        body.en-mode .en {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="zh-mode">
+    <div class="container">
+        <header>
+            <div>
+                <h1 class="zh">孙琪洋</h1>
+                <h1 class="en">QiyangSun</h1>
+                <p class="zh">华东政法大学 | 金融学专业</p >
+                <p class="en">ECUPL | Finance Major</p >
+            </div>
+            <button class="lang-switch" id="langBtn">English</button>
+        </header>
+
+        <!-- 基本信息 -->
+        <section class="section">
+            <h2 class="zh">基本信息</h2>
+            <h2 class="en">Basic Information</h2>
+            <div class="basic-info">
+                <div class="info-item zh">
+                    <strong>姓名：</strong>
+                    <span>孙琪洋</span>
+                </div>
+                <div class="info-item en">
+                    <strong>Name:</strong>
+                    <span>QiyangSun</span>
+                </div>
+                <div class="info-item zh">
+                    <strong>学校：</strong>
+                    <span>华东政法大学</span>
+                </div>
+                <div class="info-item en">
+                    <strong>University:</strong>
+                    <span>ECUPL</span>
+                </div>
+                <div class="info-item zh">
+                    <strong>专业：</strong>
+                    <span>金融学专业</span>
+                </div>
+                <div class="info-item en">
+                    <strong>Major:</strong>
+                    <span>Finance Major</span>
+                </div>
+                <div class="info-item zh">
+                    <strong>研究方向：</strong>
+                    <span>量化金融 / 数据分析 / 计量经济学</span>
+                </div>
+                <div class="info-item en">
+                    <strong>Research Interest:</strong>
+                    <span>Quantitative Finance / Data Analysis / Econometrics</span>
+                </div>
+                <div class="info-item zh">
+                    <strong>邮箱：</strong>
+                    <span><a href=" ">3146522103l@qq.com</a ></span>
+                </div>
+                <div class="info-item en">
+                    <strong>Email:</strong>
+                    <span><a href="mailto:your-email@xxx.com">3146522103l@qq.com</a ></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人简介 -->
+        <section class="section">
+            <h2 class="zh">个人简介</h2>
+            <h2 class="en">About Me</h2>
+            <p class="zh">
+                我是华东政法大学金融学专业的在读学生，专注于量化金融、数据分析与计量经济学领域的学习与研究。
+                具备扎实的统计学、计量经济学基础，熟练使用Python进行数据处理、建模与可视化，
+                擅长将数据分析技能应用于金融市场研究与学术课题中，致力于通过数据驱动的方法解决实际问题。
+                已经获得了计算机一级、英语四级、英语六级等证书。
+                期待在相关领域继续深造，或从事数据分析、量化研究相关工作。
+            </p >
+            <p class="en">
+                I am a student majoring in Finance at ECUPL, focusing on quantitative finance, data analysis and econometrics.
+                I have a solid foundation in statistics and econometrics, proficient in using Python for data processing, modeling and visualization.
+                I am skilled in applying data analysis skills to financial market research and academic projects,
+                committed to solving practical problems through data-driven methods.
+                I look forward to further study in related fields or engaging in data analysis and quantitative research work.
+            </p >
+        </section>
+
+        <!-- 技能 -->
+        <section class="section">
+            <h2 class="zh">专业技能</h2>
+            <h2 class="en">Skills</h2>
+            <div class="skills">
+                <span class="skill-tag zh">Python</span>
+                <span class="skill-tag en">Python</span>
+                <span class="skill-tag zh">数据分析</span>
+                <span class="skill-tag en">Data Analysis</span>
+                <span class="skill-tag zh">计量经济学</span>
+                <span class="skill-tag en">Econometrics</span>
+                <span class="skill-tag zh">统计学</span>
+                <span class="skill-tag en">Statistics</span>
+                <span class="skill-tag zh">Pandas / NumPy</span>
+                <span class="skill-tag en">Pandas / NumPy</span>
+                <span class="skill-tag zh">数据可视化</span>
+                <span class="skill-tag en">Data Visualization</span>
+                <span class="skill-tag zh">学术写作</span>
+                <span class="skill-tag en">Academic Writing</span>
+                <span class="skill-tag zh">英语六级</span>
+                <span class="skill-tag en">CET-6</span>
+            </div>
+        </section>
+
+        <!-- 教育经历 -->
+        <section class="section">
+            <h2 class="zh">教育经历</h2>
+            <h2 class="en">Education</h2>
+            <div class="edu-item">
+                <div class="edu-header">
+                    <span class="edu-school zh">华东政法大学 | 商学院 | 金融专业</span>
+                    <span class="edu-school en">ECUPL | Business College | Finance Major</span>
+                    <span class="edu-date zh">2024.09 - 至今</span>
+                    <span class="edu-date en">2024.09 - Present</span>
+                </div>
+                <p class="zh">主修课程：计量经济学、统计学、金融市场学、Python数据分析等</p >
+                <p class="en">Relevant Courses: Econometrics, Statistics, Financial Markets, Python Data Analysis</p >
+            </div>
+        </section>
+
+        <!-- 最后更新日期 -->
+        <div class="update-date zh">最后更新：2026年03月20日</div>
+        <div class="update-date en">Last Updated: March 20, 2026</div>
+    </div>
+
+    <script>
+        // 语言切换功能
+        const langBtn = document.getElementById('langBtn');
+        const body = document.body;
+        let isEn = false;
+
+        langBtn.addEventListener('click', () => {
+            isEn = !isEn;
+            if (isEn) {
+                body.classList.remove('zh-mode');
+                body.classList.add('en-mode');
+                langBtn.textContent = '中文';
+            } else {
+                body.classList.remove('en-mode');
+                body.classList.add('zh-mode');
+                langBtn.textContent = 'English';
+            }
+        });
+    </script>
+</body>
+</html>
